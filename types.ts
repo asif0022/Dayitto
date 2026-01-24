@@ -12,35 +12,43 @@ export interface User {
   password?: string;
   joinedAt: string;
   status: 'active' | 'inactive';
+  avatar?: string;
+  monthlyTarget?: number;
+  village?: string;
 }
 
 export interface Donation {
   id: string;
   memberId: string;
   memberName: string;
+  memberMobile: string;
   amount: number;
   date: string;
   status: 'pending' | 'approved' | 'rejected';
   paymentMethod: string;
   projectId?: string;
+  campaignId?: string; // Linked to a fundraising campaign
+  forMonth?: string;
+  senderMobile?: string;
+  transactionId?: string;
 }
 
 export interface Project {
   id: string;
   title: string;
   description: string;
-  budget: number;
   spent: number;
+  date: string;
   status: 'ongoing' | 'completed';
 }
 
-export interface FundTransaction {
+export interface Campaign {
   id: string;
-  type: 'income' | 'expense';
-  amount: number;
-  category: string;
-  date: string;
+  title: string;
   description: string;
+  raisedAmount: number;
+  status: 'active' | 'closed';
+  date: string;
 }
 
 export interface Notice {

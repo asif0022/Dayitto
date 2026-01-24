@@ -11,7 +11,7 @@ export const BANGLA_LABELS = {
   logout: "লগ আউট",
   total_fund: "মোট তহবিল",
   monthly_donation: "মাসিক অনুদান",
-  active_projects: "চলমান প্রজেক্ট",
+  active_projects: "সক্রিয় প্রজেক্ট",
   total_members: "মোট সদস্য",
   recent_activities: "সাম্প্রতিক কার্যক্রম",
   add_member: "নতুন সদস্য যোগ করুন",
@@ -21,5 +21,6 @@ export const BANGLA_LABELS = {
   pending: "অপেক্ষমান",
   approved: "অনুমোদিত",
   admin_panel: "অ্যাডমিন প্যানেল",
-  member_panel: "সদস্য প্যানেল"
+  member_panel: "সদস্য প্যানেল",
+  campaigns: "ক্যাম্পেইন"
 };

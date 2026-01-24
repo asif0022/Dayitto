@@ -1,5 +1,5 @@
 
-import { User, UserRole, Project, Donation, FundTransaction, Notice } from '../types';
+import { User, UserRole, Project, Donation, Notice } from '../types';
 
 export const initialUsers: User[] = [
   {
@@ -9,7 +9,8 @@ export const initialUsers: User[] = [
     role: UserRole.ADMIN,
     password: 'password123',
     joinedAt: '2023-01-01',
-    status: 'active'
+    status: 'active',
+    monthlyTarget: 1000
   },
   {
     id: '2',
@@ -17,8 +18,19 @@ export const initialUsers: User[] = [
     mobile: '01822222222',
     role: UserRole.MEMBER,
     password: 'password123',
-    joinedAt: '2023-05-10',
-    status: 'active'
+    joinedAt: '2024-01-01',
+    status: 'active',
+    monthlyTarget: 500
+  },
+  {
+    id: '3',
+    name: 'শফিক হাসান',
+    mobile: '01933333333',
+    role: UserRole.MEMBER,
+    password: 'password123',
+    joinedAt: '2024-02-01',
+    status: 'active',
+    monthlyTarget: 500
   }
 ];
 
@@ -27,16 +39,18 @@ export const initialProjects: Project[] = [
     id: 'p1',
     title: 'শীতবস্ত্র বিতরণ ২০২৪',
     description: 'দুস্থদের মাঝে কম্বল বিতরণ কার্যক্রম।',
-    budget: 50000,
+    // Fix: removed 'budget' as it is not in the Project interface; added required 'date'
     spent: 45000,
+    date: '2024-01-10',
     status: 'completed'
   },
   {
     id: 'p2',
     title: 'শিক্ষা সহায়তা প্রজেক্ট',
     description: 'এতিম শিশুদের পড়াশোনার খরচ যোগানো।',
-    budget: 100000,
+    // Fix: removed 'budget' as it is not in the Project interface; added required 'date'
     spent: 20000,
+    date: '2024-02-15',
     status: 'ongoing'
   }
 ];
@@ -46,19 +60,34 @@ export const initialDonations: Donation[] = [
     id: 'd1',
     memberId: '2',
     memberName: 'করিম আহমেদ',
-    amount: 1000,
-    date: '2024-05-01',
+    memberMobile: '01822222222',
+    amount: 500,
+    date: '2024-01-05',
     status: 'approved',
-    paymentMethod: 'bKash'
+    paymentMethod: 'bKash',
+    forMonth: '2024-01'
   },
   {
     id: 'd2',
     memberId: '2',
     memberName: 'করিম আহমেদ',
+    memberMobile: '01822222222',
     amount: 500,
-    date: '2024-05-15',
-    status: 'pending',
-    paymentMethod: 'Nagad'
+    date: '2024-02-10',
+    status: 'approved',
+    paymentMethod: 'bKash',
+    forMonth: '2024-02'
+  },
+  {
+    id: 'd3',
+    memberId: '3',
+    memberName: 'শফিক হাসান',
+    memberMobile: '01933333333',
+    amount: 500,
+    date: '2024-02-15',
+    status: 'approved',
+    paymentMethod: 'Nagad',
+    forMonth: '2024-02'
   }
 ];
 
