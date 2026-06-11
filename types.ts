@@ -27,7 +27,7 @@ export interface Donation {
   status: 'pending' | 'approved' | 'rejected';
   paymentMethod: string;
   projectId?: string;
-  campaignId?: string; // Linked to a fundraising campaign
+  campaignId?: string;
   forMonth?: string;
   senderMobile?: string;
   transactionId?: string;
@@ -42,6 +42,14 @@ export interface Project {
   status: 'ongoing' | 'completed';
 }
 
+export interface Notice {
+  id: string;
+  title: string;
+  content: string;
+  date: string;
+  author: string;
+}
+
 export interface Campaign {
   id: string;
   title: string;
@@ -49,12 +57,8 @@ export interface Campaign {
   raisedAmount: number;
   status: 'active' | 'closed';
   date: string;
-}
-
-export interface Notice {
-  id: string;
-  title: string;
-  content: string;
-  date: string;
-  author: string;
+  endDate: string;
+  bkash?: string;
+  nagad?: string;
+  rocket?: string;
 }

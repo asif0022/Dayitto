@@ -1,5 +1,6 @@
 {
   "name": "দায়িত্ব ফাউন্ডেশন - অভ্যন্তরীণ সিস্টেম",
   "description": "একটি সম্পূর্ণ প্রাইভেট এবং সুরক্ষিত ইন্টারনাল ডিজিটাল অফিস সিস্টেম যা দায়িত্ব ফাউন্ডেশনের সদস্য এবং হিসাব ব্যবস্থাপনার জন্য তৈরি।",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

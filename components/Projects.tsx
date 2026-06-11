@@ -1,7 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Project, UserRole } from '../types';
-import { Briefcase, Plus, Edit2, X, Save, FileText, CheckCircle2, Sparkles } from 'lucide-react';
+import { Briefcase, Plus, Edit2, X, Save, FileText, CheckCircle2, Sparkles, Receipt, Calculator } from 'lucide-react';
 
 interface ProjectsProps {
   projects: Project[];
@@ -80,80 +80,84 @@ const Projects: React.FC<ProjectsProps> = ({ projects, setProjects, role }) => {
       </div>
 
       {showForm && (
-        <div className="bg-white p-6 md:p-10 rounded-[3rem] border border-gray-100 shadow-2xl animate-in zoom-in duration-300 max-w-2xl mx-auto relative z-20 overflow-hidden">
-           <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-emerald-50 rounded-full blur-3xl opacity-50"></div>
-           
-           <div className="flex justify-between items-center mb-8 relative z-10">
-              <h2 className="text-xl font-bold text-gray-800 flex items-center gap-3">
-                <div className="p-2.5 bg-emerald-50 rounded-2xl text-emerald-600 shadow-sm border border-emerald-100">
-                  <FileText size={22} />
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in duration-300">
+           <div className="bg-white p-0 rounded-[2.5rem] border border-gray-100 shadow-2xl animate-in zoom-in duration-300 w-full max-w-md relative overflow-hidden">
+             
+             {/* Header Section - Symmetrical with Surplus modal */}
+             <div className="bg-emerald-50 px-6 py-4 border-b border-emerald-100 flex justify-between items-center">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-emerald-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-200">
+                    <FileText size={20} />
+                  </div>
+                  <div>
+                    <h2 className="text-md font-black text-gray-800 tracking-tight leading-none">
+                      {editingProj ? 'সংশোধন' : 'নতুন প্রজেক্ট'}
+                    </h2>
+                    <p className="text-[10px] text-emerald-700 font-bold uppercase tracking-widest mt-1">প্রজেক্ট ইনপুট</p>
+                  </div>
                 </div>
-                {editingProj ? 'প্রজেক্ট তথ্য সংশোধন' : 'নতুন প্রজেক্ট ইনপুট'}
-              </h2>
-              <button onClick={() => setShowForm(false)} className="p-2.5 bg-gray-50 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-2xl transition-all">
-                <X size={20} />
-              </button>
-           </div>
-           
-           <form onSubmit={handleSubmit} className="space-y-7 relative z-10">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-600 px-1">প্রজেক্টের নাম</label>
-                <input 
-                  required 
-                  placeholder="প্রজেক্টের নাম লিখুন..." 
-                  value={formData.title} 
-                  onChange={e => setFormData({...formData, title: e.target.value})} 
-                  className="w-full bg-gray-50/50 border border-gray-200 px-6 py-4 rounded-2xl focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 outline-none transition-all font-semibold text-gray-800 shadow-sm" 
-                />
-              </div>
+                <button type="button" onClick={() => setShowForm(false)} className="p-2 text-gray-400 hover:text-red-500 transition-all hover:bg-red-50 rounded-xl">
+                  <X size={24} />
+                </button>
+             </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600 px-1">প্রজেক্ট ব্যয় (৳)</label>
-                  <div className="relative group">
-                    <span className="absolute inset-y-0 left-0 pl-6 flex items-center text-emerald-600 font-bold text-lg">৳</span>
+             <div className="p-6 space-y-5">
+               <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-black text-gray-400 uppercase px-1 tracking-widest">প্রজেক্টের নাম</label>
                     <input 
                       required 
-                      type="number" 
-                      placeholder="0" 
-                      value={formData.spent} 
-                      onChange={e => setFormData({...formData, spent: e.target.value})} 
-                      className="w-full bg-gray-50/50 border border-gray-200 pl-12 pr-6 py-4 rounded-2xl focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 outline-none transition-all font-bold text-gray-800 shadow-sm" 
+                      placeholder="যেমন: শীতবস্ত্র বিতরণ ২০২৪" 
+                      value={formData.title} 
+                      onChange={e => setFormData({...formData, title: e.target.value})} 
+                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-xl font-bold text-gray-800 outline-none focus:bg-white focus:border-emerald-500 transition-all text-sm" 
                     />
                   </div>
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-600 px-1">অবস্থা</label>
-                  <div className="w-full bg-emerald-50/50 border border-emerald-100 px-6 py-4 rounded-2xl font-bold text-emerald-700 flex items-center gap-3 shadow-sm">
-                    <CheckCircle2 size={18} /> সম্পন্ন
-                  </div>
-                </div>
-              </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-semibold text-gray-600 px-1">প্রজেক্ট বর্ণনা</label>
-                <textarea 
-                  required 
-                  placeholder="বিস্তারিত বর্ণনা দিন..." 
-                  value={formData.description} 
-                  onChange={e => setFormData({...formData, description: e.target.value})} 
-                  className="w-full bg-gray-50/50 border border-gray-200 px-6 py-5 rounded-[2rem] focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/5 outline-none transition-all font-medium text-gray-700 h-40 resize-none shadow-sm"
-                ></textarea>
-              </div>
-
-              <div className="pt-6 border-t border-gray-100">
-                <button 
-                  type="submit" 
-                  className="group w-full bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-10 py-5 rounded-[1.5rem] font-bold shadow-xl shadow-emerald-200 hover:shadow-2xl hover:shadow-emerald-300 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-3 text-lg"
-                >
-                  <div className="p-1.5 bg-white/20 rounded-lg group-hover:rotate-12 transition-transform duration-300">
-                    <Save size={20} />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-black text-emerald-600 uppercase px-1 tracking-tight">প্রজেক্ট ব্যয়</label>
+                      <div className="relative">
+                         <span className="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-600 font-bold text-lg">৳</span>
+                         <input 
+                           required 
+                           type="number" 
+                           placeholder="0" 
+                           value={formData.spent} 
+                           onChange={e => setFormData({...formData, spent: e.target.value})} 
+                           className="w-full bg-emerald-50 border border-emerald-100 pl-8 pr-3 py-3 rounded-xl font-black text-emerald-800 outline-none focus:bg-white focus:border-emerald-500 transition-all text-base shadow-sm" 
+                         />
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[10px] font-black text-gray-400 uppercase px-1 tracking-tight">অবস্থা</label>
+                      <div className="w-full bg-gray-50 border border-gray-100 px-4 py-3.5 rounded-xl font-bold text-emerald-600 flex items-center gap-2 text-xs shadow-sm">
+                        <CheckCircle2 size={16} /> সম্পন্ন
+                      </div>
+                    </div>
                   </div>
-                  <span>প্রজেক্ট ডাটা সংরক্ষণ করুন</span>
-                  <Sparkles size={18} className="opacity-0 group-hover:opacity-100 transition-opacity ml-1 animate-pulse" />
-                </button>
-              </div>
-           </form>
+
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-black text-gray-400 uppercase px-1 tracking-widest">প্রজেক্ট বর্ণনা</label>
+                    <textarea 
+                      required 
+                      placeholder="বিস্তারিত বর্ণনা দিন..." 
+                      value={formData.description} 
+                      onChange={e => setFormData({...formData, description: e.target.value})} 
+                      className="w-full bg-gray-50 border border-gray-100 px-4 py-3 rounded-xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-semibold text-gray-700 h-24 resize-none text-xs"
+                    ></textarea>
+                  </div>
+
+                  <button 
+                    type="submit" 
+                    className="w-full py-5 bg-emerald-600 text-white rounded-2xl font-black shadow-xl hover:bg-emerald-700 transition-all flex items-center justify-center gap-3 text-base group active:scale-95"
+                  >
+                    <Save size={24} className="group-hover:scale-110 transition-transform" />
+                    {editingProj ? 'সংশোধন নিশ্চিত করুন' : 'প্রজেক্ট নিশ্চিত করুন'}
+                  </button>
+               </form>
+             </div>
+           </div>
         </div>
       )}
 

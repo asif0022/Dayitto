@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile inside the organization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "mobile": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MEMBER"] },
+        "password": { "type": "string" },
+        "joinedAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "avatar": { "type": "string" },
+        "monthlyTarget": { "type": "number" },
+        "village": { "type": "string" }
+      },
+      "required": ["id", "name", "mobile", "role", "joinedAt", "status"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "Donation record or fee payment made by a member",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "memberMobile": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "paymentMethod": { "type": "string" },
+        "projectId": { "type": "string" },
+        "campaignId": { "type": "string" },
+        "forMonth": { "type": "string" },
+        "senderMobile": { "type": "string" },
+        "transactionId": { "type": "string" }
+      },
+      "required": ["id", "memberId", "memberName", "memberMobile", "amount", "date", "status", "paymentMethod"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Project record tracking spent amounts of the foundation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "spent": { "type": "number" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["ongoing", "completed"] }
+      },
+      "required": ["id", "title", "description", "spent", "date", "status"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Notice board message for members",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "author": { "type": "string" }
+      },
+      "required": ["id", "title", "content", "date", "author"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Campaign record tracking donations and targets",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "raisedAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "date": { "type": "string" },
+        "endDate": { "type": "string" },
+        "bkash": { "type": "string" },
+        "nagad": { "type": "string" },
+        "rocket": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "raisedAmount", "status", "date", "endDate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    },
+    "/donations/{donationId}": {
+      "schema": "Donation",
+      "description": "Collection of donation and payment transactions"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Collection of foundation projects"
+    },
+    "/notices/{noticeId}": {
+      "schema": "Notice",
+      "description": "Collection of internal notice messages"
+    },
+    "/campaigns/{campaignId}": {
+      "schema": "Campaign",
+      "description": "Collection of fund-raising campaigns"
+    }
+  }
+}

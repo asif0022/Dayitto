@@ -8,6 +8,7 @@ export const BANGLA_LABELS = {
   accounts: "হিসাব-নিকাশ",
   projects: "প্রজেক্ট",
   notices: "নোটিশ বোর্ড",
+  campaigns: "বিশেষ ক্যাম্পেইন",
   logout: "লগ আউট",
   total_fund: "মোট তহবিল",
   monthly_donation: "মাসিক অনুদান",
@@ -21,6 +22,5 @@ export const BANGLA_LABELS = {
   pending: "অপেক্ষমান",
   approved: "অনুমোদিত",
   admin_panel: "অ্যাডমিন প্যানেল",
-  member_panel: "সদস্য প্যানেল",
-  campaigns: "ক্যাম্পেইন"
+  member_panel: "সদস্য প্যানেল"
 };

@@ -28,11 +28,11 @@ const Sidebar: React.FC<SidebarProps> = ({ role, activeTab, setActiveTab, onLogo
     { id: 'dashboard', label: BANGLA_LABELS.dashboard, icon: LayoutDashboard, roles: [UserRole.ADMIN, UserRole.MEMBER] },
     { id: 'profile', label: 'আমার প্রোফাইল', icon: UserCircle, roles: [UserRole.ADMIN, UserRole.MEMBER] },
     { id: 'donations', label: BANGLA_LABELS.donations, icon: HeartHandshake, roles: [UserRole.ADMIN, UserRole.MEMBER] },
-    { id: 'campaigns', label: BANGLA_LABELS.campaigns, icon: Megaphone, roles: [UserRole.ADMIN, UserRole.MEMBER] },
-    { id: 'projects', label: BANGLA_LABELS.projects, icon: Briefcase, roles: [UserRole.ADMIN, UserRole.MEMBER] },
+    { id: 'campaigns', label: 'ক্যাম্পেইন', icon: Megaphone, roles: [UserRole.ADMIN, UserRole.MEMBER] },
     { id: 'accounts', label: BANGLA_LABELS.accounts, icon: Wallet, roles: [UserRole.ADMIN, UserRole.MEMBER] },
-    { id: 'notices', label: BANGLA_LABELS.notices, icon: Bell, roles: [UserRole.ADMIN, UserRole.MEMBER] },
     { id: 'members', label: BANGLA_LABELS.members, icon: Users, roles: [UserRole.ADMIN, UserRole.MEMBER] },
+    { id: 'projects', label: BANGLA_LABELS.projects, icon: Briefcase, roles: [UserRole.ADMIN, UserRole.MEMBER] },
+    { id: 'notices', label: BANGLA_LABELS.notices, icon: Bell, roles: [UserRole.ADMIN, UserRole.MEMBER] },
   ];
 
   return (
@@ -51,7 +51,7 @@ const Sidebar: React.FC<SidebarProps> = ({ role, activeTab, setActiveTab, onLogo
         <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider mb-1">সক্রিয় সদস্য</p>
         <p className="text-sm font-semibold truncate text-gray-100">{userName}</p>
         <div className="mt-2">
-          <span className={`px-2 py-0.5 rounded-lg text-[10px] uppercase font-bold tracking-tighter ${role === UserRole.ADMIN ? 'bg-amber-50 text-amber-950' : 'bg-blue-50 text-blue-50'}`}>
+          <span className={`px-2 py-0.5 rounded-lg text-[10px] uppercase font-bold tracking-tighter ${role === UserRole.ADMIN ? 'bg-amber-50 text-amber-950' : 'bg-blue-50 text-blue-900'}`}>
             {role === UserRole.ADMIN ? 'অ্যাডমিনিস্ট্রেটর' : 'সাধারণ সদস্য'}
           </span>
         </div>

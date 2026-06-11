@@ -52,7 +52,6 @@ const Profile: React.FC<ProfileProps> = ({ currentUser, setCurrentUser, users, s
     const pendingMonths = new Set(pending.filter(d => d.forMonth).map(d => d.forMonth));
     
     let unpaidCount = 0;
-    // Only count if current date has reached start date
     if (currentDate >= ORG_START_DATE) {
         for (let i = 0; i < totalMonthsSinceStart; i++) {
           const d = new Date(startDate.getFullYear(), startDate.getMonth() + i, 1);
@@ -110,144 +109,153 @@ const Profile: React.FC<ProfileProps> = ({ currentUser, setCurrentUser, users, s
   };
 
   return (
-    <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-black text-gray-800 flex items-center gap-3">
-          <UserCircle className="text-emerald-600" size={36} /> আমার প্রোফাইল
+    <div className="space-y-6 animate-in fade-in duration-700">
+      <header className="flex flex-col gap-1 px-1">
+        <h1 className="text-2xl font-black text-gray-800 flex items-center gap-2">
+          <UserCircle className="text-emerald-600" size={30} /> আমার প্রোফাইল
         </h1>
-        <p className="text-gray-500 font-medium">ব্যক্তিগত তথ্য এবং অবদানের সংক্ষিপ্ত বিবরণ</p>
+        <p className="text-xs text-gray-500 font-medium">তথ্য সংশোধন ও অবদানের সংক্ষিপ্ত বিবরণ</p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
+        {/* Form Section */}
         <div className="lg:col-span-8">
-          <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border border-gray-100 shadow-sm">
-            <h3 className="text-xl font-bold text-gray-800 mb-8 flex items-center gap-2">
-              প্রোফাইল আপডেট
-              <div className="h-1 flex-1 bg-gray-50 rounded-full ml-4"></div>
-            </h3>
+          <div className="bg-white p-6 md:p-8 rounded-[2rem] border border-gray-100 shadow-sm relative overflow-hidden">
+            {/* Subtle background decoration */}
+            <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-emerald-50 rounded-full blur-3xl opacity-50"></div>
             
-            {success && (
-              <div className="mb-8 bg-emerald-50 text-emerald-700 p-4 rounded-2xl text-sm font-bold border border-emerald-100 animate-in zoom-in duration-300 flex items-center gap-2">
-                <CheckCircle2 size={18} />
-                {success}
-              </div>
-            )}
-
-            <form onSubmit={handleUpdate} className="space-y-10">
-              <div className="flex flex-col items-center gap-4">
-                <div onClick={() => fileInputRef.current?.click()} className="w-32 h-32 bg-emerald-50 rounded-full border-4 border-white shadow-xl flex items-center justify-center overflow-hidden cursor-pointer relative group transition-transform hover:scale-105 duration-300">
-                  {avatar ? <img src={avatar} alt="Profile" className="w-full h-full object-cover" /> : <UserIcon size={48} className="text-emerald-200" />}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300"><Camera size={28} className="text-white" /></div>
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-8 relative z-10">
+              <div className="relative group shrink-0">
+                <div onClick={() => fileInputRef.current?.click()} className="w-24 h-24 bg-emerald-50 rounded-2xl border-2 border-white shadow-md flex items-center justify-center overflow-hidden cursor-pointer relative transition-transform hover:scale-105 duration-300">
+                  {avatar ? <img src={avatar} alt="Profile" className="w-full h-full object-cover" /> : <UserIcon size={36} className="text-emerald-200" />}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300">
+                    <Camera size={20} className="text-white" />
+                  </div>
                 </div>
                 <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleAvatarChange} />
-                <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-4 py-2 rounded-full border border-emerald-100">ছবি পরিবর্তন করুন</p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-2">
-                  <label className="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">পূর্ণ নাম</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><UserCircle size={20} /></span>
-                    <input type="text" value={name} onChange={e => setName(e.target.value)} required className="w-full bg-gray-50 border-2 border-transparent pl-12 pr-5 py-4 rounded-2xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-bold text-gray-700 shadow-inner" placeholder="নাম লিখুন" />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">মোবাইল নম্বর</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><Smartphone size={20} /></span>
-                    <input type="text" value={mobile} onChange={e => setMobile(e.target.value)} required className="w-full bg-gray-50 border-2 border-transparent pl-12 pr-5 py-4 rounded-2xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-bold text-gray-700 shadow-inner" placeholder="০১৭১১-XXXXXX" />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">গ্রামের নাম</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><MapPin size={20} /></span>
-                    <input type="text" value={village} onChange={e => setVillage(e.target.value)} className="w-full bg-gray-50 border-2 border-transparent pl-12 pr-5 py-4 rounded-2xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-bold text-gray-700 shadow-inner" placeholder="আপনার গ্রামের নাম লিখুন" />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">মাসিক টার্গেট</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-5 flex items-center text-emerald-600 font-bold text-lg">৳</span>
-                    <input type="number" value={monthlyTarget} onChange={e => setMonthlyTarget(e.target.value)} required className="w-full bg-gray-50 border-2 border-transparent pl-12 pr-5 py-4 rounded-2xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-sans font-black text-xl text-emerald-700 shadow-inner" placeholder="৫০০" />
-                  </div>
+                <div className="absolute -bottom-2 -right-2 bg-emerald-600 text-white p-1.5 rounded-lg shadow-lg border-2 border-white">
+                  <Camera size={12} />
                 </div>
               </div>
 
-              <div className="pt-10 border-t border-gray-50 flex justify-end">
-                <button type="submit" className="w-full md:w-auto bg-emerald-600 text-white px-12 py-5 rounded-2xl font-black shadow-xl shadow-emerald-200 hover:bg-emerald-700 hover:-translate-y-1 transition-all flex items-center justify-center gap-3 active:translate-y-0 tracking-wider">
-                  <Save size={24} /> আপডেট নিশ্চিত করুন
+              <div className="flex-1 text-center md:text-left pt-2">
+                <h3 className="text-lg font-bold text-gray-800">{currentUser.name}</h3>
+                <p className="text-xs text-gray-400 font-bold uppercase tracking-widest mt-1">ID: {currentUser.id.toUpperCase()}</p>
+                {success && (
+                  <div className="mt-3 bg-emerald-50 text-emerald-700 px-4 py-1.5 rounded-full text-[10px] font-bold border border-emerald-100 animate-in slide-in-from-left duration-300 flex items-center gap-1.5 w-fit">
+                    <CheckCircle2 size={12} /> {success}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <form onSubmit={handleUpdate} className="space-y-5 relative z-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="space-y-1">
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.15em] px-1">পূর্ণ নাম</label>
+                  <div className="relative">
+                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400"><UserCircle size={16} /></span>
+                    <input type="text" value={name} onChange={e => setName(e.target.value)} required className="w-full bg-gray-50/50 border border-gray-100 pl-10 pr-4 py-3 rounded-xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-bold text-sm text-gray-700" placeholder="নাম" />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.15em] px-1">মোবাইল নম্বর</label>
+                  <div className="relative">
+                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400"><Smartphone size={16} /></span>
+                    <input type="text" value={mobile} onChange={e => setMobile(e.target.value)} required className="w-full bg-gray-50/50 border border-gray-100 pl-10 pr-4 py-3 rounded-xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-bold text-sm text-gray-700" placeholder="০১৭১১-XXXXXX" />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-[0.15em] px-1">গ্রামের নাম</label>
+                  <div className="relative">
+                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400"><MapPin size={16} /></span>
+                    <input type="text" value={village} onChange={e => setVillage(e.target.value)} className="w-full bg-gray-50/50 border border-gray-100 pl-10 pr-4 py-3 rounded-xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-bold text-sm text-gray-700" placeholder="গ্রাম" />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-[10px] font-black text-emerald-600 uppercase tracking-[0.15em] px-1">মাসিক অনুদান টার্গেট</label>
+                  <div className="relative">
+                    <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-emerald-600 font-bold text-md">৳</span>
+                    <input type="number" value={monthlyTarget} onChange={e => setMonthlyTarget(e.target.value)} required className="w-full bg-emerald-50/30 border border-emerald-100 pl-10 pr-4 py-3 rounded-xl focus:bg-white focus:border-emerald-500 outline-none transition-all font-black text-lg text-emerald-700" placeholder="৫০০" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-gray-50">
+                <button type="submit" className="w-full md:w-auto float-right bg-emerald-600 text-white px-8 py-3.5 rounded-xl font-bold text-sm shadow-lg shadow-emerald-100 hover:bg-emerald-700 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 active:translate-y-0">
+                  <Save size={18} /> প্রোফাইল আপডেট করুন
                 </button>
               </div>
             </form>
           </div>
         </div>
 
-        <div className="lg:col-span-4 space-y-6">
-          <div className="bg-emerald-900 p-8 rounded-[2.5rem] text-white shadow-xl shadow-emerald-900/10 relative overflow-hidden group">
-            <div className="absolute -right-4 -top-4 opacity-10 group-hover:scale-125 transition-transform duration-1000 text-white">
-               <Trophy size={140} />
+        {/* Stats Section */}
+        <div className="lg:col-span-4 space-y-5">
+          <div className="bg-emerald-900 p-6 rounded-[2rem] text-white shadow-xl relative overflow-hidden group">
+            <div className="absolute -right-2 -top-2 opacity-10 group-hover:scale-110 transition-transform duration-700 text-white">
+               <Trophy size={100} />
             </div>
             
-            <div className="relative z-10 space-y-6">
+            <div className="relative z-10 space-y-4">
               <div className="flex justify-between items-start">
-                <div className="space-y-1">
-                  <h4 className="text-[10px] font-bold text-emerald-300 uppercase tracking-widest flex items-center gap-2">
-                    <History size={14} /> আজীবন অনুদান
+                <div className="space-y-0.5">
+                  <h4 className="text-[9px] font-bold text-emerald-300 uppercase tracking-widest flex items-center gap-1.5">
+                    <History size={12} /> আজীবন অনুদান
                   </h4>
-                  <p className="text-4xl font-black font-sans tracking-tight">৳{myLifetime.toLocaleString()}</p>
+                  <p className="text-2xl font-black tracking-tight">৳{myLifetime.toLocaleString()}</p>
                 </div>
                 
-                <div className="bg-white/10 backdrop-blur-md border border-white/20 p-3 rounded-2xl flex flex-col items-center">
-                  <span className="text-[8px] font-bold uppercase tracking-tighter mb-1 opacity-60">র‍্যাঙ্কিং</span>
-                  <span className="text-xl font-black leading-none">{getRankSuffix(myRank)}</span>
+                <div className="bg-white/10 backdrop-blur-md border border-white/20 p-2.5 rounded-xl flex flex-col items-center min-w-[60px]">
+                  <span className="text-[7px] font-bold uppercase tracking-tighter mb-0.5 opacity-60">র‍্যাঙ্কিং</span>
+                  <span className="text-lg font-black leading-none">{getRankSuffix(myRank)}</span>
                 </div>
               </div>
 
               <div className="h-px bg-white/10 w-full"></div>
               
-              <div className="flex items-center gap-3 bg-emerald-800/50 p-3 rounded-2xl border border-emerald-700/50">
-                <div className="w-8 h-8 rounded-xl bg-emerald-400/20 flex items-center justify-center text-emerald-400">
-                  <Star size={16} className="fill-current" />
+              <div className="flex items-center gap-2.5 bg-emerald-800/50 p-2.5 rounded-xl border border-emerald-700/50">
+                <div className="w-7 h-7 rounded-lg bg-emerald-400/20 flex items-center justify-center text-emerald-400">
+                  <Star size={14} className="fill-current" />
                 </div>
                 <div className="flex-1">
-                   <p className="text-[10px] font-bold text-emerald-300 uppercase leading-none mb-1">পারফরম্যান্স</p>
-                   <p className="text-[11px] font-bold text-white">সংগঠনের {totalMembers} জন সদস্যের মধ্যে অবস্থান</p>
+                   <p className="text-[8px] font-bold text-emerald-300 uppercase leading-none mb-0.5">পারফরম্যান্স</p>
+                   <p className="text-[10px] font-bold text-white leading-tight">সংগঠনের {totalMembers} জনের মধ্যে অবস্থান</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4">
-             <div className="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col gap-4 group hover:border-red-100 transition-colors">
+          <div className="grid grid-cols-1 gap-3">
+             <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-3 group hover:border-red-100 transition-colors">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
-                    <AlertCircle size={14} className="text-red-500" /> বকেয়া পরিমাণ (Due)
+                  <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
+                    <AlertCircle size={12} className="text-red-500" /> বকেয়া পরিমাণ
                   </span>
                 </div>
                 <div className="flex items-end justify-between">
-                  <span className="text-2xl font-black text-red-600 font-sans">৳{stats.totalDue.toLocaleString()}</span>
-                  <div className="p-2 bg-red-50 text-red-600 rounded-xl">
-                    <Wallet size={20} />
+                  <span className="text-xl font-black text-red-600">৳{stats.totalDue.toLocaleString()}</span>
+                  <div className="p-2 bg-red-50 text-red-600 rounded-lg">
+                    <Wallet size={16} />
                   </div>
                 </div>
-                <p className="text-[9px] text-gray-400 font-bold italic">জানুয়ারি ২০২৬ থেকে বর্তমান পর্যন্ত</p>
+                <p className="text-[8px] text-gray-400 font-bold italic">জানুয়ারি ২০২৬ থেকে বর্তমান</p>
              </div>
 
-             <div className="bg-white p-6 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col gap-4 group hover:border-amber-100 transition-colors">
+             <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-3 group hover:border-amber-100 transition-colors">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
-                    <Clock size={14} className="text-amber-500" /> অপেক্ষমান অনুদান
+                  <span className="text-[9px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-1.5">
+                    <Clock size={12} className="text-amber-500" /> অপেক্ষমান অনুদান
                   </span>
                 </div>
                 <div className="flex items-end justify-between">
-                  <span className="text-2xl font-black text-amber-600 font-sans">৳{stats.pending.toLocaleString()}</span>
-                  <div className="p-2 bg-amber-50 text-amber-600 rounded-xl">
-                    <History size={20} />
+                  <span className="text-xl font-black text-amber-600">৳{stats.pending.toLocaleString()}</span>
+                  <div className="p-2 bg-amber-50 text-amber-600 rounded-lg">
+                    <History size={16} />
                   </div>
                 </div>
              </div>

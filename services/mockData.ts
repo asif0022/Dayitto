@@ -39,7 +39,6 @@ export const initialProjects: Project[] = [
     id: 'p1',
     title: 'শীতবস্ত্র বিতরণ ২০২৪',
     description: 'দুস্থদের মাঝে কম্বল বিতরণ কার্যক্রম।',
-    // Fix: removed 'budget' as it is not in the Project interface; added required 'date'
     spent: 45000,
     date: '2024-01-10',
     status: 'completed'
@@ -48,7 +47,6 @@ export const initialProjects: Project[] = [
     id: 'p2',
     title: 'শিক্ষা সহায়তা প্রজেক্ট',
     description: 'এতিম শিশুদের পড়াশোনার খরচ যোগানো।',
-    // Fix: removed 'budget' as it is not in the Project interface; added required 'date'
     spent: 20000,
     date: '2024-02-15',
     status: 'ongoing'

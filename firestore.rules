@@ -1,0 +1,142 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && getUserData().role == 'ADMIN') ||
+        request.auth.token.email == 'ahmedasif0022@gmail.com'
+      );
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Entity validation blueprints
+    function isValidUser(data) {
+      return data.keys().hasAll(['id', 'name', 'mobile', 'role', 'joinedAt', 'status'])
+        && data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 200
+        && data.mobile is string && data.mobile.size() <= 20
+        && data.role is string && (data.role == 'ADMIN' || data.role == 'MEMBER')
+        && data.joinedAt is string && data.joinedAt.size() <= 50
+        && data.status is string && (data.status == 'active' || data.status == 'inactive')
+        && (!data.keys().contains('monthlyTarget') || data.monthlyTarget is number)
+        && (!data.keys().contains('village') || data.village is string);
+    }
+
+    function isValidDonation(data) {
+      return data.keys().hasAll(['id', 'memberId', 'memberName', 'memberMobile', 'amount', 'date', 'status', 'paymentMethod'])
+        && data.id is string && data.id.size() <= 128
+        && data.memberId is string && data.memberId.size() <= 128
+        && data.memberName is string && data.memberName.size() <= 200
+        && data.memberMobile is string && data.memberMobile.size() <= 20
+        && data.amount is number && data.amount > 0
+        && data.date is string && data.date.size() <= 50
+        && data.status is string && (data.status == 'pending' || data.status == 'approved' || data.status == 'rejected')
+        && data.paymentMethod is string && data.paymentMethod.size() <= 50
+        && (!data.keys().contains('projectId') || data.projectId is string)
+        && (!data.keys().contains('campaignId') || data.campaignId is string)
+        && (!data.keys().contains('forMonth') || data.forMonth is string)
+        && (!data.keys().contains('senderMobile') || data.senderMobile is string)
+        && (!data.keys().contains('transactionId') || data.transactionId is string);
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['id', 'title', 'description', 'spent', 'date', 'status'])
+        && data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 2000
+        && data.spent is number && data.spent >= 0
+        && data.date is string && data.date.size() <= 50
+        && data.status is string && (data.status == 'ongoing' || data.status == 'completed');
+    }
+
+    function isValidNotice(data) {
+      return data.keys().hasAll(['id', 'title', 'content', 'date', 'author'])
+        && data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.content is string && data.content.size() <= 5000
+        && data.date is string && data.date.size() <= 50
+        && data.author is string && data.author.size() <= 100;
+    }
+
+    function isValidCampaign(data) {
+      return data.keys().hasAll(['id', 'title', 'description', 'raisedAmount', 'status', 'date', 'endDate'])
+        && data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 2000
+        && data.raisedAmount is number && data.raisedAmount >= 0
+        && data.status is string && (data.status == 'active' || data.status == 'closed')
+        && data.date is string && data.date.size() <= 50
+        && data.endDate is string && data.endDate.size() <= 50
+        && (!data.keys().contains('bkash') || data.bkash is string)
+        && (!data.keys().contains('nagad') || data.nagad is string)
+        && (!data.keys().contains('rocket') || data.rocket is string);
+    }
+
+    // Rules for each collection
+
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && (isAdmin() || isOwner(userId)) && isValidUser(incoming());
+      allow update: if isSignedIn() && (isAdmin() || (isOwner(userId) && incoming().role == existing().role)) && isValidUser(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /donations/{donationId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidDonation(incoming()) && (incoming().status == 'pending' || isAdmin());
+      allow update: if isSignedIn() && isValidDonation(incoming()) && (
+        isAdmin() || 
+        (existing().status == 'pending' && incoming().status == 'pending' && (existing().memberId == request.auth.uid || isAdmin()))
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() && isValidProject(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /notices/{noticeId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() && isValidNotice(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /campaigns/{campaignId} {
+      allow read: if isSignedIn();
+      allow create, update: if (isAdmin() || isSignedIn()) && isValidCampaign(incoming());
+      allow delete: if isAdmin();
+    }
+  }
+}
